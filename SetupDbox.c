@@ -30,9 +30,11 @@
                 message.
    29.09.26 CJB Build configuration commands in a string buffer.
    29.10.26 CJB Make unused null event-handler contexts explicit with casts.
+   31.12.26 CJB Use full-width Toolbox event codes.
 */
 
 /* ANSI headers */
+#include <stdint.h>
 #include <stdlib.h>
 #include <stdbool.h>
 #include <stdio.h>
@@ -153,7 +155,7 @@ void setup_created(ObjectId id)
   _Optional const _kernel_oserror *e = NULL;
   static const struct
   {
-    int                  event_code;
+    int32_t              event_code;
     ToolboxEventHandler *handler;
   }
   tbox_handlers[] =
@@ -607,7 +609,7 @@ error:
  * Event handler to be called when toolbox event NumberRange_ValueChanged
  * is generated (update key name from number)
  */
-static int numberrange_event(int event_code, ToolboxEvent *event, IdBlock *id_block,void *handle)
+static int numberrange_event(int32_t event_code, ToolboxEvent *event, IdBlock *id_block,void *handle)
 {
   const NumberRangeValueChangedEvent *nrvce =
     (NumberRangeValueChangedEvent *)event;
@@ -635,7 +637,7 @@ static int numberrange_event(int event_code, ToolboxEvent *event, IdBlock *id_bl
  * Event handler to be called when toolbox event StringSet_ValueChanged
  * is generated (update key number from name)
  */
-static int stringset_event(int event_code, ToolboxEvent *event, IdBlock *id_block,void *handle)
+static int stringset_event(int32_t event_code, ToolboxEvent *event, IdBlock *id_block,void *handle)
 {
   _Optional const _kernel_oserror *e = NULL;
   int selected;
@@ -675,7 +677,7 @@ static int stringset_event(int event_code, ToolboxEvent *event, IdBlock *id_bloc
  * Event handler to be called when toolbox event RadioButton_StateChanged
  * is generated (update shading in setup window)
  */
-static int radiobutton_event(int event_code, ToolboxEvent *event, IdBlock *id_block, void *handle)
+static int radiobutton_event(int32_t event_code, ToolboxEvent *event, IdBlock *id_block, void *handle)
 {
   const RadioButtonStateChangedEvent *rbsce =
     (RadioButtonStateChangedEvent *)event;
@@ -701,7 +703,7 @@ static int radiobutton_event(int event_code, ToolboxEvent *event, IdBlock *id_bl
  * Event handler to be called when toolbox event ActionButton_Selected
  * is generated (action buttons in Choices dialogue box).
  */
-static int actionbutton_event(int event_code, ToolboxEvent *event, IdBlock *id_block, void *handle)
+static int actionbutton_event(int32_t event_code, ToolboxEvent *event, IdBlock *id_block, void *handle)
 {
   _Optional const _kernel_oserror *e = NULL;
 
@@ -774,7 +776,7 @@ static int actionbutton_event(int event_code, ToolboxEvent *event, IdBlock *id_b
  * Event handler to be called when toolbox event DraggableDragEndedEvent
  * is generated (probe for file path)
  */
-static int dragended_event(int event_code, ToolboxEvent *event, IdBlock *id_block,void *handle)
+static int dragended_event(int32_t event_code, ToolboxEvent *event, IdBlock *id_block,void *handle)
 {
   const DraggableDragEndedEvent *todde = (DraggableDragEndedEvent *)event;
   _Optional char *new_fname = NULL;

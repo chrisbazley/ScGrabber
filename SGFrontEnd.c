@@ -46,6 +46,7 @@
    30.09.26 CJB Report close failures when exporting configuration commands.
    29.10.26 CJB Make unused null event-handler contexts explicit with casts.
    09.11.26 CJB Use the string-buffer MessageTrans lookup veneer.
+   31.12.26 CJB Use full-width Toolbox event codes and Wimp message numbers.
 */
 
 /* ISO C library headers */
@@ -227,7 +228,7 @@ static void exit_tidy(void)
  * is generated (click on the 'Quit' entry of the iconbar menu)
  */
 
-static int quit_event(int event_code, ToolboxEvent *event, IdBlock *id_block, void *handle)
+static int quit_event(int32_t event_code, ToolboxEvent *event, IdBlock *id_block, void *handle)
 {
   assert(event_code == ToolboxEvent_Quit);
   NOT_USED(event_code);
@@ -241,7 +242,7 @@ static int quit_event(int event_code, ToolboxEvent *event, IdBlock *id_block, vo
 /*
  * Event handler for custom Toolbox events
  */
-static int misc_event_handler(int event_code, ToolboxEvent *event, IdBlock *id_block,void *handle)
+static int misc_event_handler(int32_t event_code, ToolboxEvent *event, IdBlock *id_block,void *handle)
 {
   _Optional const _kernel_oserror *e = NULL;
 
@@ -280,7 +281,7 @@ static int misc_event_handler(int event_code, ToolboxEvent *event, IdBlock *id_b
  * Event handler to be called when toolbox event SaveAs_SaveToFile is generated
  * (user wants to export a file of commands that will reconfigure the module).
  */
-static int save_to_file_event(int event_code, ToolboxEvent *event, IdBlock *id_block, void *handle)
+static int save_to_file_event(int32_t event_code, ToolboxEvent *event, IdBlock *id_block, void *handle)
 {
   SaveAsSaveToFileEvent *sastfe = (SaveAsSaveToFileEvent *) event;
   _Optional const _kernel_oserror *e = NULL;
@@ -367,7 +368,7 @@ static int quit_message(WimpMessage *message, void *handle)
  * Event handler to be called when toolbox event Toolbox_ObjectAutoCreated
  * is generated (for recording IDs)
  */
-static int objectcreated_event(int event_code, ToolboxEvent *event, IdBlock *id_block, void *handle)
+static int objectcreated_event(int32_t event_code, ToolboxEvent *event, IdBlock *id_block, void *handle)
 {
   /* An object has been created */
   const ToolboxObjectAutoCreatedEvent *toace =
@@ -409,8 +410,8 @@ static  MessagesFD     mfd;
 static void initialise(void)
 {
 
-  int    toolbox_events = 0,
-         wimp_messages = 0;
+  int32_t toolbox_events = 0,
+          wimp_messages = 0;
   _Optional const _kernel_oserror *e;
 
 #ifdef ACORN_C
