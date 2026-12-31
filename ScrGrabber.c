@@ -47,6 +47,7 @@
    30.09.26 CJB Designate mode variable indices and derive the result array
                 size from the input list.
    29.10.26 CJB Represent absent command arguments and callbacks as optional.
+   31.12.26 CJB Print full-width error numbers.
 */
 
 #include <stdio.h>
@@ -1359,7 +1360,7 @@ static void show_background(void)
   if (error_recorded)
   {
     error_recorded = false;
-    printf("&%X ('%s')\n", last_error.errnum, last_error.errmess);
+    printf("%" PRId32 " ('%s')\n", last_error.errnum, last_error.errmess);
   }
   else
   {
