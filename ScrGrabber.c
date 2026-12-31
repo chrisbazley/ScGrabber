@@ -47,6 +47,8 @@
    30.09.26 CJB Designate mode variable indices and derive the result array
                 size from the input list.
    29.10.26 CJB Represent absent command arguments and callbacks as optional.
+   31.12.26 CJB Print full-width error numbers.
+                Define the large error number as a macro.
 */
 
 #include <stdio.h>
@@ -149,6 +151,8 @@ enum
   EventHandler_PassOn
 };
 
+#define ErrorNum_NoMem 0x81a720 /* Allocated from C.Bazley's chunk */
+
 /* Miscellaneous other 'magic' numbers */
 enum
 {
@@ -158,7 +162,6 @@ enum
   OSByteR1ResultMask    = 0xff,
   OSByteR2ResultMask    = 0xff00,
   OSByteR2ResultShift   = 8,
-  ErrorNum_NoMem        = 0x81a720, /* Allocated from C.Bazley's chunk */
   Service_ModeChange    = 0x46,
   AutoSyncInterval      = 2,  /* Check for display bank swap 50 times per
                                  second */
@@ -1359,7 +1362,7 @@ static void show_background(void)
   if (error_recorded)
   {
     error_recorded = false;
-    printf("&%X ('%s')\n", last_error.errnum, last_error.errmess);
+    printf("%" PRId32 " ('%s')\n", last_error.errnum, last_error.errmess);
   }
   else
   {
