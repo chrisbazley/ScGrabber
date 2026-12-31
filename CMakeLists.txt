@@ -11,11 +11,11 @@ include(FetchContent)
 
 FetchContent_Declare(CB
   GIT_REPOSITORY https://github.com/chrisbazley/CBLibrary.git
-  GIT_TAG 640086f4b8dd3aa6c66550e8a2b6f58e6c17ed8b
+  GIT_TAG 99f6b8cb7e01814e14180c342c1ba47754464557
 )
 FetchContent_Declare(CBOS
   GIT_REPOSITORY https://github.com/chrisbazley/CBOSLib.git
-  GIT_TAG 174943e76b91198f2789cd1cb9bafe5dfe3b361a
+  GIT_TAG bdd7ac0edbdfb3dde7d3e7ae543a71f6b8081abb
 )
 FetchContent_Declare(CBDebug
   GIT_REPOSITORY https://github.com/chrisbazley/CBDebugLib.git
@@ -23,7 +23,7 @@ FetchContent_Declare(CBDebug
 )
 FetchContent_Declare(OptionalAcornC
   GIT_REPOSITORY https://github.com/chrisbazley/OptionalAcornC.git
-  GIT_TAG 1f827bd0eab2999611b24c600e2d5a083c524c94
+  GIT_TAG e74d4fcd3af38bdeda762efe6ee79a824c3add61
 )
 FetchContent_MakeAvailable(CB CBOS CBDebug OptionalAcornC)
 
